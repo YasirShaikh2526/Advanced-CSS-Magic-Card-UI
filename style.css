@@ -1,0 +1,132 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+body{
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@property --Rotate{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes BorderRotate{
+    from{
+        --Rotate:0deg;
+    }
+
+    to{
+        --Rotate:360deg;
+    }
+}
+.card{
+    max-width: 300px;
+    padding-inline: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: whitesmoke;
+    border-radius: 15px;
+    background: 
+    linear-gradient(black) padding-box,
+    conic-gradient(from var(--Rotate) , black,rgb(255, 0, 255),black) border-box;
+     border: 0px solid transparent;
+    animation: BorderRotate 4s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-play-state: paused;
+    transition: all 0.3s ease;
+    color: white;
+    text-shadow: 0 0 4px rgb(209, 31, 209) ;
+}
+
+.card:hover{
+    animation-play-state: running;
+    border-width: 5px;
+    box-shadow:   0 0 40px rgb(248, 0, 248);
+    color: rgb(255, 0, 255) ;
+    text-shadow: 0 0 10px rgb(253, 0, 253) ;
+}
+main{
+    display: flex;
+    gap: 122px;
+}
+
+.card img{
+    width: 100%;
+}
+
+.seccard{
+    max-width: 300px;
+    padding-inline: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #fff5e6; /* soft warm white */
+    border-radius: 15px;
+
+    /*🔥 Fiery background fade */
+    background:
+        linear-gradient(black) padding-box,
+        conic-gradient(
+            from var(--Rotate),
+            #000,
+            #ff4d00,
+            #ff6a00,
+            #d62727,
+            #b81414,
+            #000
+        ) border-box;
+
+    border: 0px solid transparent;
+
+    animation: BorderRotate 4s linear infinite;
+    animation-play-state: paused;
+
+    transition: all 0.3s ease;
+    text-shadow: 0 0 4px rgba(255, 90, 30, 0.5);;
+ 
+}
+
+.seccard img{
+    width: 100%;
+}
+
+.seccard:hover{
+   animation-play-state: running;
+    border-width: 4px;
+
+    /*🔥 Glowing border & shadows */
+    box-shadow:
+        0 0 25px rgba(255, 76, 0, 0.7),
+        0 0 45px rgba(255, 0, 0, 0.5),
+        inset 0 0 20px rgba(255, 60, 0, 0.4);
+
+    color: #ffd4b0;
+
+    /*🔥 Text glow like burning embers */
+    text-shadow:
+        0 0 10px #ff6a00,
+        0 0 20px #ff3c00,
+        0 0 40px #ff1500;
+}
+
+.seccard img{
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
